@@ -1,0 +1,15 @@
+# Cấu hình thật chứa mật khẩu: chỉ commit appsettings.example.json
+appsettings.json
+appsettings.Production.json
+*.pubxml.user
+
+# Build / publish / file tạm
+bin/
+obj/
+publish/
+publish.zip
+logs/
+.vs/
+*.user
+~$*
+desktop.ini
