@@ -29,3 +29,135 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/* ===== Giao diện website bán phim ===== */
+
+/* Màu dùng chung */
+:root {
+  --mau-chinh: #17324d;
+  --mau-dam: #0f2439;
+  --mau-nhan: #e0a030;
+  --mau-vien: #dbe2e8;
+}
+
+body {
+  background-color: #f5f7f9;
+  color: #22303c;
+}
+
+h1, h2 {
+  color: var(--mau-chinh);
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+main a:not(.btn) {
+  color: var(--mau-chinh);
+}
+
+main a:not(.btn):hover {
+  color: #96600a;
+}
+
+/* Thanh menu */
+header .navbar {
+  border-bottom: 3px solid var(--mau-nhan) !important;
+}
+
+header .navbar-brand {
+  color: var(--mau-chinh);
+  font-weight: 700;
+}
+
+/* Nút bấm */
+.btn-primary {
+  --bs-btn-bg: var(--mau-chinh);
+  --bs-btn-border-color: var(--mau-chinh);
+  --bs-btn-hover-bg: var(--mau-dam);
+  --bs-btn-hover-border-color: var(--mau-dam);
+  --bs-btn-active-bg: var(--mau-dam);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--mau-chinh);
+  --bs-btn-border-color: var(--mau-chinh);
+  --bs-btn-hover-bg: var(--mau-chinh);
+  --bs-btn-hover-border-color: var(--mau-chinh);
+  --bs-btn-active-bg: var(--mau-dam);
+}
+
+/* Danh sách phim: mỗi phim là một thẻ */
+.grid-demo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  column-gap: 1.5rem; /* khoảng cách dọc đã có class mb-4 */
+}
+
+.grid-demo > .col-md-4 {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 1rem;
+  background-color: #fff;
+  border: 1px solid var(--mau-vien);
+  border-radius: 8px;
+}
+
+/* !important để ghi đè width: 200px viết trong thẻ img */
+.grid-demo img {
+  width: 100% !important;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.grid-demo p {
+  margin-bottom: 0.4rem;
+}
+
+/* Dòng tên phim (ngay sau ảnh) */
+.grid-demo img + p {
+  color: var(--mau-chinh);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Đẩy nút Mua xuống đáy để các thẻ thẳng hàng */
+.grid-demo .btn {
+  margin-top: auto;
+}
+
+/* Bảng: thể loại, giỏ hàng */
+main .table {
+  border: 1px solid var(--mau-vien);
+}
+
+main .table th,
+main .table td {
+  padding: 0.75rem;
+  vertical-align: middle;
+}
+
+main .table thead th {
+  background-color: var(--mau-chinh);
+  color: #fff;
+}
+
+main .table tfoot td {
+  font-weight: 700;
+}
+
+/* Form nhập liệu */
+main .form-group {
+  margin-bottom: 1rem;
+}
+
+main form label {
+  font-weight: 600;
+}
+
+main form[action$="/Checkout"] {
+  max-width: 560px;
+}

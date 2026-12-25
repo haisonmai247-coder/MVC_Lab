@@ -17,12 +17,15 @@ namespace _87243020286_MaiHaiSon.Controllers
         private readonly ApplicationDbContext _context;
         private readonly IWebHostEnvironment _env;
         private readonly IConfiguration _config;
+        private readonly ILogger<MoviesController> _logger;
 
-        public MoviesController(ApplicationDbContext context, IWebHostEnvironment env, IConfiguration config)
+        public MoviesController(ApplicationDbContext context, IWebHostEnvironment env, IConfiguration config,
+            ILogger<MoviesController> logger)
         {
             _context = context;
             _env = env;
             _config = config;
+            _logger = logger;
         }
 
         // Lưu file ảnh vào wwwroot/images, trả về đường dẫn để lưu trong CSDL
@@ -258,6 +261,10 @@ namespace _87243020286_MaiHaiSon.Controllers
                 _context.ShippingDetails.Add(detail);
                 await _context.SaveChangesAsync();
 
+                // Đơn đã lưu: xóa giỏ ngay, trước khi gửi email, để bấm lại không tạo đơn trùng
+                HttpContext.Session.Remove("HoaDon");
+                await HttpContext.Session.CommitAsync();
+
                 // Soạn nội dung email (HtmlEncode để tránh chèn mã HTML)
                 Func<string, string> enc = System.Net.WebUtility.HtmlEncode;
                 StringBuilder body = new StringBuilder()
@@ -274,10 +281,11 @@ namespace _87243020286_MaiHaiSon.Controllers
 
                 var gmail = _config["Email:Address"];
                 var appPassword = _config["Email:AppPassword"];
-                await EmailServiceNew.SendMailGoogleSmtp(gmail, detail.Email, "New order submitted!",
-                    body.ToString(), gmail, appPassword);
+                // Gửi email lỗi thì đơn vẫn giữ, trang cảm ơn sẽ báo cho khách biết
+                ViewBag.EmailSent = await EmailServiceNew.SendMailGoogleSmtp(gmail, detail.Email, "New order submitted!",
+                    body.ToString(), gmail, appPassword, _logger);
+                ViewBag.Email = detail.Email;
 
-                HttpContext.Session.Remove("HoaDon");
                 return View("CheckoutCompleted");
             }
             return View(detail);

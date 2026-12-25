@@ -4,3 +4,12 @@
 
 <h2>Thanks!</h2>
 <p>Thanks for placing your order. We'll ship your goods as soon as possible.</p>
+
+@if (ViewBag.EmailSent == true)
+{
+    <div class="alert alert-success">Email xác nhận đã được gửi tới @ViewBag.Email.</div>
+}
+else if (ViewBag.EmailSent == false)
+{
+    <div class="alert alert-warning">Đơn hàng đã được lưu nhưng chưa gửi được email xác nhận. Bạn không cần đặt lại.</div>
+}
